@@ -321,7 +321,7 @@ func selectRun(cfg config.Config, runs []run, requiredHours float64, notBefore m
 		if !notBefore.IsZero() && notBefore.After(start) {
 			start = notBefore
 		}
-		available := runEnd.HoursSince(runStart)
+		available := runEnd.HoursSince(start)
 		if available < requiredHours-1e-9 {
 			continue
 		}
